@@ -1,10 +1,24 @@
 vim.keymap.set('n', '<leader>e', '<cmd>Oil --float<CR>', { desc = 'Toggle Oil file explorer' })
 
+local function ensure_oil_sidebar()
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.bo[buf].filetype == 'oil' then
+      return win
+    end
+  end
+
+  vim.cmd('leftabove vsplit')
+  local oil_win = vim.api.nvim_get_current_win()
+  vim.api.nvim_win_set_width(oil_win, math.max(30, math.floor(vim.o.columns * 0.2)))
+  vim.cmd('Oil')
+  return oil_win
+end
+
 vim.keymap.set('n', '<leader>a', function()
-  if vim.fn.winnr('$') < 2 then
-    vim.cmd('leftabove vsplit')
-    vim.cmd('wincmd h')
-    vim.cmd('Oil')
+  local current_win = vim.api.nvim_get_current_win()
+  local oil_win = ensure_oil_sidebar()
+  if oil_win == current_win then
     vim.cmd('wincmd l')
   end
 

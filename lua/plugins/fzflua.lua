@@ -31,7 +31,10 @@ return {
     {
       '<leader>fc',
       function()
-        require('fzf-lua').files({ cwd = '~/repos/work/project' })
+        local preferred = vim.fn.expand('~/repos/work/project')
+        local cwd = (vim.uv and vim.uv.cwd()) or vim.loop.cwd()
+        local target = vim.fn.isdirectory(preferred) == 1 and preferred or cwd
+        require('fzf-lua').files({ cwd = target })
       end,
       desc = '[F]ind [C]urrent project',
     },

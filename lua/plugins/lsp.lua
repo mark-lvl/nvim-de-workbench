@@ -45,6 +45,15 @@ return {
             group = highlight_augroup,
             callback = vim.lsp.buf.clear_references,
           })
+
+          vim.api.nvim_create_autocmd('LspDetach', {
+            buffer = event.buf,
+            group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = false }),
+            callback = function(event2)
+              vim.lsp.buf.clear_references()
+              vim.api.nvim_clear_autocmds({ group = 'kickstart-lsp-highlight', buffer = event2.buf })
+            end,
+          })
         end
 
         if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
