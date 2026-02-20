@@ -86,7 +86,6 @@ return {
     local servers = {
       bashls = {},
       pyright = {},
-      ruff = {},
       sqlls = {},
       taplo = {},
       yamlls = {},
