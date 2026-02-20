@@ -6,6 +6,7 @@ return {
     preset = 'modern',
     spec = {
       { '<leader>a', desc = 'AI Agent' },
+      { '<leader>c', desc = 'Code' },
       { '<leader>d', desc = 'Data' },
       { '<leader>db', desc = 'Database Dashboard' },
       { '<leader>e', desc = 'Explorer' },
