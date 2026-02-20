@@ -11,7 +11,7 @@ return {
     }
 
     local lint_augroup = vim.api.nvim_create_augroup('data-architect-lint', { clear = true })
-    vim.api.nvim_create_autocmd({ 'BufWritePost', 'InsertLeave' }, {
+    vim.api.nvim_create_autocmd('BufWritePost', {
       group = lint_augroup,
       callback = function()
         lint.try_lint()
