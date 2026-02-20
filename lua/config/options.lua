@@ -1,5 +1,3 @@
-vim.g.mapleader = ' '
-vim.g.maplocalleader = '\\'
 vim.g.have_nerd_font = true
 
 vim.o.number = true
@@ -34,6 +32,8 @@ vim.o.scrolloff = 8
 vim.o.confirm = true
 vim.o.pumblend = 10
 vim.o.winblend = 10
+vim.o.exrc = false
+vim.o.modeline = false
 
 if pcall(function()
   return vim.o.winborder
