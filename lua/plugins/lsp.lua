@@ -112,7 +112,11 @@ return {
       'markdownlint',
       'shfmt',
     })
-    require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
+    require('mason-tool-installer').setup({
+      ensure_installed = ensure_installed,
+      run_on_start = false,
+      auto_update = false,
+    })
 
     require('mason-lspconfig').setup({
       ensure_installed = {},
