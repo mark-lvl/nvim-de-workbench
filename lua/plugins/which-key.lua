@@ -10,6 +10,7 @@ return {
       { '<leader>db', desc = 'Database Dashboard' },
       { '<leader>e', desc = 'Explorer' },
       { '<leader>t', desc = 'Terminal' },
+      { '<leader>x', desc = 'Diagnostics Panel' },
     },
   },
   keys = {

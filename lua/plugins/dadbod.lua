@@ -4,6 +4,19 @@ return {
     cmd = { 'DB', 'DBUI', 'DBUIToggle' },
   },
   {
+    'kristijanhusak/vim-dadbod-completion',
+    ft = { 'sql', 'mysql', 'plsql' },
+    dependencies = { 'tpope/vim-dadbod' },
+    init = function()
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = { 'sql', 'mysql', 'plsql' },
+        callback = function()
+          vim.bo.omnifunc = 'vim_dadbod_completion#omni'
+        end,
+      })
+    end,
+  },
+  {
     'kristijanhusak/vim-dadbod-ui',
     dependencies = { 'tpope/vim-dadbod' },
     cmd = { 'DBUI', 'DBUIToggle', 'DBUIAddConnection', 'DBUIFindBuffer' },
