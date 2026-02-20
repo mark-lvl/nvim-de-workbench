@@ -1,7 +1,7 @@
 return {
   'yetone/avante.nvim',
   cmd = { 'AvanteAsk', 'AvanteToggle' },
-  version = false,
+  commit = 'ecc669a87deb2be95db49e53041c05a2d0980fd4',
   opts = {
     windows = {
       position = 'right',
