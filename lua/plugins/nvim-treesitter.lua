@@ -8,9 +8,7 @@ return {
 
 		configs.setup({
 			ensure_installed = { "python", "lua", "vim", "vimdoc", "sql", "markdown", "markdown_inline", "bash", "yaml" },
-			-- Automatically install missing parsers when entering buffer
-			-- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-			auto_install = true,
+			auto_install = false,
 			highlight = { enable = true },
 			indent = { enable = true },
 			incremental_selection = {

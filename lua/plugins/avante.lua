@@ -1,6 +1,6 @@
 return {
   'yetone/avante.nvim',
-  event = 'VeryLazy',
+  cmd = { 'AvanteAsk', 'AvanteToggle' },
   version = false,
   opts = {
     windows = {
